@@ -1,0 +1,16 @@
+# Dockerfile: Final Corrected Version for Alpine-based n8n image
+FROM n8nio/n8n:latest
+
+# Switch to root to install system dependencies
+USER root
+
+# 1. Install Python and pip using apk (Alpine Package Keeper)
+# The --no-cache flag keeps the image size minimal (Rule 1)
+RUN apk add --no-cache python3 py3-pip
+
+# 2. Install the edge-tts Python package
+# We use the full path to pip to ensure execution in all environments.
+RUN pip3 install edge-tts
+
+# Switch back to the n8n user for security
+USER node
